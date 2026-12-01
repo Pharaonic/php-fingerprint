@@ -2,7 +2,6 @@
 
 All notable changes to this project are documented in this file.
 
-
 ## 8.4.1 - Unreleased
 
 ### Added
