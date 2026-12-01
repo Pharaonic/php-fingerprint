@@ -48,7 +48,7 @@ final class FingerprintBuilder
         $this->digest = new Digest();
     }
 
-    public function __clone()
+    public function __clone(): void
     {
         $this->rules = clone $this->rules;
     }
