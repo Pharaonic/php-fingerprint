@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Pharaonic\Fingerprint\Concerns;
 
 use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
-use Pharaonic\Fingerprint\Support\Digest;
+use Pharaonic\Fingerprint\Hashing\Digest;
 use SensitiveParameter;
 
 /**

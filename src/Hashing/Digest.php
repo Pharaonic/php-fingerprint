@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Fingerprint\Support;
+namespace Pharaonic\Fingerprint\Hashing;
 
 use LogicException;
 use Pharaonic\Fingerprint\Exceptions\ConfigurationException;

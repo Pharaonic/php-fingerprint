@@ -7,9 +7,9 @@ namespace Pharaonic\Fingerprint\Concerns;
 use Normalizer as IntlNormalizer;
 use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
 use Pharaonic\Fingerprint\Exceptions\MissingExtensionException;
-use Pharaonic\Fingerprint\Support\Path;
-use Pharaonic\Fingerprint\Support\Rules;
-use Pharaonic\Fingerprint\Support\Scalars;
+use Pharaonic\Fingerprint\Rules\Path;
+use Pharaonic\Fingerprint\Rules\RuleSet;
+use Pharaonic\Fingerprint\Rules\Scalars;
 
 /**
  * Path scoping and the value rules shared by fingerprint and signature builders
@@ -21,7 +21,7 @@ use Pharaonic\Fingerprint\Support\Scalars;
  */
 trait HasValueRules
 {
-    private Rules $rules;
+    private RuleSet $rules;
 
     /** @var non-empty-list<string|null>|null */
     private ?array $scope = null;

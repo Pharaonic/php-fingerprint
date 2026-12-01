@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Fingerprint\Support;
+namespace Pharaonic\Fingerprint\Canonical;
 
 use Closure;
 use DateTimeInterface;
@@ -12,6 +12,11 @@ use Pharaonic\Fingerprint\Exceptions\CircularReferenceException;
 use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
 use Pharaonic\Fingerprint\Exceptions\MaximumDepthExceededException;
 use Pharaonic\Fingerprint\Exceptions\UnsupportedValueException;
+use Pharaonic\Fingerprint\Rules\ListOrder;
+use Pharaonic\Fingerprint\Rules\ListUnique;
+use Pharaonic\Fingerprint\Rules\Path;
+use Pharaonic\Fingerprint\Rules\RuleSet;
+use Pharaonic\Fingerprint\Rules\Scalars;
 use stdClass;
 use Traversable;
 use UnitEnum;
@@ -52,7 +57,7 @@ final class Normalizer
     private bool $plainScalars;
 
     public function __construct(
-        private Rules $rules,
+        private RuleSet $rules,
         private int $maxDepth,
     ) {
         $this->drop = new stdClass();
@@ -232,13 +237,13 @@ final class Normalizer
         foreach ($value as $key => $child) {
             $childPath = $path;
             $childPath[] = $key;
-            $childInside = $inside || ($only !== [] && Rules::anyMatches($only, $childPath));
+            $childInside = $inside || ($only !== [] && RuleSet::anyMatches($only, $childPath));
 
-            if (! $childInside && ! Rules::anyLeadsTo($only, $childPath)) {
+            if (! $childInside && ! RuleSet::anyLeadsTo($only, $childPath)) {
                 continue;
             }
 
-            if ($ignore !== [] && Rules::anyMatches($ignore, $childPath)) {
+            if ($ignore !== [] && RuleSet::anyMatches($ignore, $childPath)) {
                 continue;
             }
 
