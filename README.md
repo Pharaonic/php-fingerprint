@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://php.net" target="_blank"><img src="https://img.shields.io/static/v1?label=PHP&message=8.2&color=blue&style=flat-square" alt="PHP Version : 8.2"></a>
   <img src="https://img.shields.io/static/v1?label=License&message=MIT&color=brightgreen&style=flat-square" alt="License">
-  <img src="https://github.com/Pharaonic/php-fingerprint/actions/workflows/build.yml/badge.svg" alt="Tests">
+  <img src="https://github.com/Pharaonic/php-fingerprint/actions/workflows/build.yml/badge.svg?branch=8.2.x" alt="Build">
   <br>
   <a href="https://packagist.org/packages/pharaonic/php-fingerprint" target="_blank"><img src="https://img.shields.io/static/v1?label=Packagist&message=pharaonic/php-fingerprint&color=blue&logo=packagist&logoColor=white" alt="Source"></a>
   <a href="https://packagist.org/packages/pharaonic/php-fingerprint" target="_blank"><img src="https://poser.pugx.org/pharaonic/php-fingerprint/v" alt="Packagist Version"></a>
@@ -11,7 +11,6 @@
 </p>
 
 <h3 align="center">Deterministic fingerprints for PHP data.</h3>
-<h5 align="center">The same data gives the same fingerprint, whatever the key order, the machine, the locale or the PHP version.</h5>
 <br>
 
 ## Installation
@@ -44,7 +43,7 @@ Full documentation: [PHP Fingerprint Documentation](https://pharaonic.dev/packag
 
 ## Support & Security
 
-See [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md).
+See [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
