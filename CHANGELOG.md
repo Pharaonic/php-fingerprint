@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented in this file.
 
+## 8.4.1 - Unreleased
+
+### Added
+
+- `Pharaonic\Fingerprint\Contracts\FingerprintException`, the exception contract's place from now on. `Exceptions\FingerprintException` extends it and keeps working, so existing `catch` blocks still catch everything.
+- An Upgrade Guide page, last in the documentation, linking this changelog.
+
+### Changed
+
+- The internal classes moved from `Support` to `Canonical`, `Rules` and `Hashing`, and `Rules` became `RuleSet`. They are `@internal`; the public API and canonical format v1 are unchanged.
+- The docs say that `normalizeNumericStrings()` turns `'-0'` into the float `0.0`.
+- CI runs in stages (validate, style, analysis, tests, security, archive) behind a final Quality gate, stops at the first failing test job, and pins third-party actions to commit SHAs.
+- `phpunit/phpunit` is required at `^12.5.8` or later for development, so the lowest dependencies never resolve a vulnerable PHPUnit.
+
 ## 8.4.0 - 2026-10-13
 
 ### Changed
