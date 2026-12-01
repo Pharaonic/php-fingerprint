@@ -11,7 +11,7 @@ The `8.6.x` line targets PHP 8.6. Classes, methods and output are identical to `
 - **Requires PHP `>=8.6 <8.7`.** Use the `8.5.x` line on PHP 8.5.
 - Development tooling moves to Pest 5 and PHPUnit 13, since Pest 4 cannot install on PHP 8.6, with PHPStan 2.2.15 and Pint 1.30.6 as the lowest versions.
 
-## 8.5.1 - Unreleased
+## 8.5.1 - 2026-12-01
 
 ### Added
 
