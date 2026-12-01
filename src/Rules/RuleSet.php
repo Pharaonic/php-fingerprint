@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Fingerprint\Support;
+namespace Pharaonic\Fingerprint\Rules;
 
 /**
  * Filters and value rules collected by a builder
@@ -11,7 +11,7 @@ namespace Pharaonic\Fingerprint\Support;
  *
  * @internal
  */
-final class Rules
+final class RuleSet
 {
     /** @var list<non-empty-list<string|null>> */
     public array $ignore = [];

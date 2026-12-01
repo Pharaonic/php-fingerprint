@@ -8,10 +8,10 @@ Deterministic fingerprints of structured PHP data (canonical mode) and ordered p
 
 ## Supported PHP lines
 
-One branch per PHP minor, each requiring exactly that minor (`"php": ">=8.5 <8.6"`):
+One branch per PHP minor, each requiring exactly that minor (`"php": ">=8.6 <8.7"`):
 
 ```text
-8.0.x  8.1.x  8.2.x  8.3.x  8.4.x  8.5.x
+8.0.x  8.1.x  8.2.x  8.3.x  8.4.x  8.5.x  8.6.x
 ```
 
 ## Public API invariants
@@ -21,7 +21,7 @@ One branch per PHP minor, each requiring exactly that minor (`"php": ">=8.5 <8.6
 - **Canonical format v1 is shared by every line.** `tests/Fixtures/vectors.php` holds hand-written golden vectors; every line must reproduce them byte for byte. Changing an existing vector is a canonical-format change and needs a new format version. Lines may only add vectors.
 - Enum cases are encoded as `e` + class + case name + backed value (`n` when pure); their vectors start on `8.1.x`. `enumsByName()`/`enumsByValue()` are never the default, and signatures sign only backed values unless a rule says otherwise.
 - The canonical form never depends on ini settings, the locale or the PHP version: floats are encoded from their IEEE-754 bits, map keys are ordered with `strcmp()`, and `round()` (which changed in PHP 8.4) is never used.
-- Every exception implements `Exceptions\FingerprintException`. Everything under `Support\` is `@internal`.
+- Every exception implements `Contracts\FingerprintException`, through its original name `Exceptions\FingerprintException`, which extends it and must stay. Everything under `Canonical\`, `Rules\` and `Hashing\`, and the traits under `Concerns\`, is `@internal`.
 
 ## Package-specific constraints
 

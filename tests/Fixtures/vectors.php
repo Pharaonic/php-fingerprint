@@ -10,7 +10,7 @@ use Pharaonic\Fingerprint\Tests\Fixtures\Enums\Suit;
 /*
  * Golden vectors for canonical format v1.
  *
- * Every branch (8.0.x … 8.5.x) must reproduce these bytes exactly; the enum entries start on 8.1.x. The expected documents are
+ * Every branch (8.0.x … 8.6.x) must reproduce these bytes exactly; the enum entries start on 8.1.x. The expected documents are
  * written by hand from the format specification, never captured from the implementation.
  * Changing an existing entry is a canonical-format change; later branches may only add entries.
  *

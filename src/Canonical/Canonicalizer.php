@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Fingerprint\Support;
+namespace Pharaonic\Fingerprint\Canonical;
+
+use Pharaonic\Fingerprint\Rules\RuleSet;
 
 /**
  * Produces the canonical document of a value: normalize, then encode
@@ -13,14 +15,14 @@ final class Canonicalizer
 {
     public const int DEFAULT_MAX_DEPTH = 512;
 
-    private Rules $rules;
+    private RuleSet $rules;
 
     public function __construct(
         private ?string $namespace = null,
-        ?Rules $rules = null,
+        ?RuleSet $rules = null,
         private int $maxDepth = self::DEFAULT_MAX_DEPTH,
     ) {
-        $this->rules = $rules ?? new Rules();
+        $this->rules = $rules ?? new RuleSet();
     }
 
     public function canonicalize(mixed $value): string

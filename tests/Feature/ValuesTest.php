@@ -2,8 +2,14 @@
 
 declare(strict_types=1);
 
+use Pharaonic\Fingerprint\Contracts\FingerprintException as FingerprintExceptionContract;
+use Pharaonic\Fingerprint\Exceptions\CircularReferenceException;
+use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
 use Pharaonic\Fingerprint\Exceptions\FingerprintException;
 use Pharaonic\Fingerprint\Exceptions\MaximumDepthExceededException;
+use Pharaonic\Fingerprint\Exceptions\MissingExtensionException;
+use Pharaonic\Fingerprint\Exceptions\MissingFieldException;
+use Pharaonic\Fingerprint\Exceptions\UnreadableResourceException;
 use Pharaonic\Fingerprint\Exceptions\UnsupportedValueException;
 use Pharaonic\Fingerprint\Fingerprint;
 
@@ -59,6 +65,33 @@ it('makes every exception catchable as a FingerprintException', function () {
     }
 
     expect($exception ?? null)->toBeInstanceOf(FingerprintException::class);
+});
+
+it('keeps both names of the exception contract on every exception', function (string $class) {
+    expect(is_subclass_of($class, FingerprintExceptionContract::class))->toBeTrue()
+        ->and(is_subclass_of($class, FingerprintException::class))->toBeTrue();
+})->with([
+    CircularReferenceException::class,
+    ConfigurationException::class,
+    MaximumDepthExceededException::class,
+    MissingExtensionException::class,
+    MissingFieldException::class,
+    UnreadableResourceException::class,
+    UnsupportedValueException::class,
+]);
+
+it('catches package exceptions through the contract and through the original name', function () {
+    $caught = [];
+
+    foreach ([FingerprintExceptionContract::class, FingerprintException::class] as $name) {
+        try {
+            (void) Fingerprint::make(NAN);
+        } catch (Throwable $exception) {
+            $caught[] = $exception instanceof $name;
+        }
+    }
+
+    expect($caught)->toBe([true, true]);
 });
 
 it('accepts nesting up to the maximum depth', function () {
