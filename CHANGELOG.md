@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## 8.6.0 - Unreleased
+
+The `8.6.x` line targets PHP 8.6. Classes, methods and output are identical to `8.5.1`, and every golden vector reproduces byte for byte.
+
+### Changed
+
+- **Requires PHP `>=8.6 <8.7`.** Use the `8.5.x` line on PHP 8.5.
+- Development tooling moves to Pest 5 and PHPUnit 13, since Pest 4 cannot install on PHP 8.6, with PHPStan 2.2.15 and Pint 1.30.6 as the lowest versions.
+
 ## 8.5.1 - Unreleased
 
 ### Added
