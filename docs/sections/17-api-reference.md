@@ -91,7 +91,7 @@ All classes live in the `Pharaonic\Fingerprint` namespace. Builders are immutabl
 
 ### Exceptions
 
-Every exception implements `Pharaonic\Fingerprint\Exceptions\FingerprintException`, so one `catch` covers them all.
+Every exception implements `Pharaonic\Fingerprint\Contracts\FingerprintException`, so one `catch` covers them all. The original name, `Pharaonic\Fingerprint\Exceptions\FingerprintException`, still works too.
 
 | Exception | Extends | Thrown when |
 | --- | --- | --- |
