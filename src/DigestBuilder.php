@@ -6,7 +6,7 @@ namespace Pharaonic\Fingerprint;
 
 use LogicException;
 use Pharaonic\Fingerprint\Concerns\HasDigest;
-use Pharaonic\Fingerprint\Support\Digest;
+use Pharaonic\Fingerprint\Hashing\Digest;
 
 /**
  * Immutable fingerprint of raw bytes from a file or a stream

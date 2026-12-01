@@ -64,3 +64,5 @@ The stream was already at its end. Streams are read from their current position 
 ### MissingExtensionException for unicode()
 
 Install `ext-intl`, or `composer require symfony/polyfill-intl-normalizer`.
+
+**Next:** [Upgrade Guide](#upgrade-guide) lists what changes between releases of this line.

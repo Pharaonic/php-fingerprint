@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Fingerprint\Support;
+namespace Pharaonic\Fingerprint\Canonical;
 
 /**
  * A date in a normalized tree: a UTC instant, or a local time with its timezone

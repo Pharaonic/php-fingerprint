@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Pharaonic\Fingerprint\Concerns;
 
 use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
-use Pharaonic\Fingerprint\Support\Digest;
+use Pharaonic\Fingerprint\Hashing\Digest;
 
 /**
  * Algorithm, HMAC and output encoding options shared by every builder

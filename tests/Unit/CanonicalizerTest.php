@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Pharaonic\Fingerprint\Support\Canonicalizer;
+use Pharaonic\Fingerprint\Canonical\Canonicalizer;
 
 it('detects lists without array_is_list()', function (array $value, bool $isList) {
     expect(Canonicalizer::isList($value))->toBe($isList);

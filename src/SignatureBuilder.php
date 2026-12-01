@@ -13,10 +13,10 @@ use Pharaonic\Fingerprint\Concerns\HasValueRules;
 use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
 use Pharaonic\Fingerprint\Exceptions\MissingFieldException;
 use Pharaonic\Fingerprint\Exceptions\UnsupportedValueException;
-use Pharaonic\Fingerprint\Support\Digest;
-use Pharaonic\Fingerprint\Support\Path;
-use Pharaonic\Fingerprint\Support\Rules;
-use Pharaonic\Fingerprint\Support\Scalars;
+use Pharaonic\Fingerprint\Hashing\Digest;
+use Pharaonic\Fingerprint\Rules\Path;
+use Pharaonic\Fingerprint\Rules\RuleSet;
+use Pharaonic\Fingerprint\Rules\Scalars;
 
 /**
  * Immutable ordered signature of selected payload fields, for protocols where field order matters
@@ -57,11 +57,11 @@ final class SignatureBuilder
      */
     public function __construct(private array|object $payload)
     {
-        $this->rules = new Rules();
+        $this->rules = new RuleSet();
         $this->digest = new Digest();
     }
 
-    public function __clone()
+    public function __clone(): void
     {
         $this->rules = clone $this->rules;
     }

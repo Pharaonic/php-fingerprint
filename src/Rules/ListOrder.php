@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Fingerprint\Support;
+namespace Pharaonic\Fingerprint\Rules;
 
+use Pharaonic\Fingerprint\Canonical\Encoder;
+use Pharaonic\Fingerprint\Canonical\Tree;
 use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
 
 /**
