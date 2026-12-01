@@ -184,7 +184,7 @@ final class FingerprintBuilder
      *
      * Only an optional minus sign, digits without leading zeros, an optional fraction and an
      * optional exponent qualify; ' 1', '+1', '01', '.5' and '1.' stay strings. Integers that fit
-     * become int, everything else float.
+     * become int, everything else float; '-0' becomes the float 0.0, unlike '0'.
      */
     #[NoDiscard('the builder is immutable, so use the one it returns')]
     public function normalizeNumericStrings(): self
