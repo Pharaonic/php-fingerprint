@@ -43,7 +43,7 @@ Fingerprint::for(['1', '1.50', '1e3', ' 1', '01', '+1'])
 // [1, 1.5, 1000.0, ' 1', '01', '+1']
 ```
 
-Only an optional minus sign, digits without leading zeros, an optional fraction and an optional exponent qualify: `' 1'`, `'+1'`, `'01'`, `'.5'` and `'1.'` stay strings.
+Only an optional minus sign, digits without leading zeros, an optional fraction and an optional exponent qualify: `' 1'`, `'+1'`, `'01'`, `'.5'` and `'1.'` stay strings. `'-0'` becomes the float `0.0`, so it differs from `'0'`, which becomes the integer `0`.
 
 ### Booleans
 
