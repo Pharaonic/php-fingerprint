@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Fingerprint\Tests\Support;
+namespace Pharaonic\Fingerprint\Tests\Fixtures;
 
 /**
  * Seeded random values for property tests (mt_srand() makes every run reproducible)
