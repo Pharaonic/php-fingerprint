@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Fingerprint\Support;
+namespace Pharaonic\Fingerprint\Rules;
 
 use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
 

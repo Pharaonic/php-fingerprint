@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use Pharaonic\Fingerprint\Canonical\Canonicalizer;
 use Pharaonic\Fingerprint\FingerprintBuilder;
-use Pharaonic\Fingerprint\Support\Canonicalizer;
 
 /**
  * The golden vectors shared by every PHP line, keyed by name

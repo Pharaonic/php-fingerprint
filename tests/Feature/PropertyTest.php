@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Pharaonic\Fingerprint\Fingerprint;
-use Pharaonic\Fingerprint\Tests\Support\Gen;
+use Pharaonic\Fingerprint\Tests\Fixtures\Gen;
 
 dataset('seeds', [11, 23, 37, 41, 53]);
 
