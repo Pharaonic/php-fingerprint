@@ -20,7 +20,7 @@ One branch per PHP minor, each requiring exactly that minor (`"php": ">=8.0 <8.1
 - Associative key order never affects a canonical fingerprint, lists keep their order by default, types are preserved, and `null` differs from a missing key.
 - **Canonical format v1 is shared by every line.** `tests/Fixtures/vectors.php` holds hand-written golden vectors; every line must reproduce them byte for byte. Changing an existing vector is a canonical-format change and needs a new format version. Lines may only add vectors.
 - The canonical form never depends on ini settings, the locale or the PHP version: floats are encoded from their IEEE-754 bits, map keys are ordered with `strcmp()`, and `round()` (which changed in PHP 8.4) is never used.
-- Every exception implements `Exceptions\FingerprintException`. Everything under `Support\` is `@internal`.
+- Every exception implements `Contracts\FingerprintException`, through its original name `Exceptions\FingerprintException`, which extends it and must stay. Everything under `Canonical\`, `Rules\` and `Hashing\`, and the traits under `Concerns\`, is `@internal`.
 
 ## Package-specific constraints
 
