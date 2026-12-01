@@ -5,18 +5,18 @@ declare(strict_types=1);
 namespace Pharaonic\Fingerprint;
 
 use LogicException;
-use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
+use Pharaonic\Fingerprint\Canonical\Canonicalizer;
+use Pharaonic\Fingerprint\Canonical\Encoder;
+use Pharaonic\Fingerprint\Canonical\Tree;
 use Pharaonic\Fingerprint\Concerns\HasDigest;
 use Pharaonic\Fingerprint\Concerns\HasValueRules;
-use Pharaonic\Fingerprint\Support\Canonicalizer;
-use Pharaonic\Fingerprint\Support\Digest;
-use Pharaonic\Fingerprint\Support\Encoder;
-use Pharaonic\Fingerprint\Support\ListOrder;
-use Pharaonic\Fingerprint\Support\ListUnique;
-use Pharaonic\Fingerprint\Support\Path;
-use Pharaonic\Fingerprint\Support\Rules;
-use Pharaonic\Fingerprint\Support\Scalars;
-use Pharaonic\Fingerprint\Support\Tree;
+use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
+use Pharaonic\Fingerprint\Hashing\Digest;
+use Pharaonic\Fingerprint\Rules\ListOrder;
+use Pharaonic\Fingerprint\Rules\ListUnique;
+use Pharaonic\Fingerprint\Rules\Path;
+use Pharaonic\Fingerprint\Rules\RuleSet;
+use Pharaonic\Fingerprint\Rules\Scalars;
 
 /**
  * Immutable fingerprint configuration bound to one value
@@ -44,7 +44,7 @@ final class FingerprintBuilder
      */
     public function __construct(private mixed $value)
     {
-        $this->rules = new Rules();
+        $this->rules = new RuleSet();
         $this->digest = new Digest();
     }
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Pharaonic\Fingerprint;
 
-use Pharaonic\Fingerprint\Support\Digest;
+use Pharaonic\Fingerprint\Hashing\Digest;
 
 /**
  * Deterministic fingerprints of PHP values
