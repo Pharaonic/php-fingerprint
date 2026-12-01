@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Pharaonic\Fingerprint\Exceptions;
 
-use Throwable;
+use Pharaonic\Fingerprint\Contracts\FingerprintException as FingerprintExceptionContract;
 
 /**
- * Implemented by every exception this package throws, so callers can catch them all at once.
+ * The original name of Contracts\FingerprintException, kept so existing catch blocks keep working.
+ *
+ * Every exception this package throws implements both names.
  */
-interface FingerprintException extends Throwable {}
+interface FingerprintException extends FingerprintExceptionContract {}
