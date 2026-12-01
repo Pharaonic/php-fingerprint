@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## 8.6.0 - Unreleased
+## 8.6.0 - 2026-12-01
 
 The `8.6.x` line targets PHP 8.6. Classes, methods and output are identical to `8.5.1`, and every golden vector reproduces byte for byte.
 
