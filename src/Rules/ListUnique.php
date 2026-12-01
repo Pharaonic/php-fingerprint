@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Fingerprint\Support;
+namespace Pharaonic\Fingerprint\Rules;
+
+use Pharaonic\Fingerprint\Canonical\Encoder;
+use Pharaonic\Fingerprint\Canonical\Tree;
 
 /**
  * Removes repeated list elements, keeping the first occurrence: unique() or uniqueBy()

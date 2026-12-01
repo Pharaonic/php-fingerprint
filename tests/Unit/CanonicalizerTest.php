@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use Pharaonic\Fingerprint\Canonical\Canonicalizer;
 use Pharaonic\Fingerprint\Fingerprint;
-use Pharaonic\Fingerprint\Support\Canonicalizer;
 
 it('treats only arrays keyed 0 to n-1 in order as lists', function (array $value, bool $isList) {
     expect(str_starts_with(Fingerprint::for($value)->result()->canonical(), 'fp1;nl'))->toBe($isList);
