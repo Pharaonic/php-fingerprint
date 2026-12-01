@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Pharaonic\Fingerprint\Support;
+namespace Pharaonic\Fingerprint\Rules;
 
 use BackedEnum;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Normalizer as IntlNormalizer;
+use Pharaonic\Fingerprint\Canonical\Date;
 use Pharaonic\Fingerprint\Exceptions\UnsupportedValueException;
 use UnitEnum;
 
