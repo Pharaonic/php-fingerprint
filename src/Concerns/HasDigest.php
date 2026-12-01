@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Pharaonic\Fingerprint\Concerns;
 
-use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
-use Pharaonic\Fingerprint\Support\Digest;
-use SensitiveParameter;
 use NoDiscard;
+use Pharaonic\Fingerprint\Exceptions\ConfigurationException;
+use Pharaonic\Fingerprint\Hashing\Digest;
+use SensitiveParameter;
 
 /**
  * Algorithm, HMAC and output encoding options shared by every builder

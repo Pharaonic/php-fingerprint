@@ -109,5 +109,5 @@ it('marks every parameter that receives the secret as sensitive', function (stri
     [Pharaonic\Fingerprint\FingerprintBuilder::class, 'hmac'],
     [Pharaonic\Fingerprint\SignatureBuilder::class, 'hmac'],
     [Pharaonic\Fingerprint\DigestBuilder::class, 'hmac'],
-    [Pharaonic\Fingerprint\Support\Digest::class, 'withSecret'],
+    [Pharaonic\Fingerprint\Hashing\Digest::class, 'withSecret'],
 ]);

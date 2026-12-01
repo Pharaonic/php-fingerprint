@@ -30,13 +30,14 @@
     "security": "https://github.com/Pharaonic/php-fingerprint/security/policy"
   },
   "require": {
-    "php": ">=8.5 <8.6",
+    "php": ">=8.6 <8.7",
     "ext-mbstring": "*"
   },
   "require-dev": {
-    "laravel/pint": "^1.20",
-    "pestphp/pest": "^4.0",
-    "phpstan/phpstan": "^2.1.33"
+    "laravel/pint": "^1.30.6",
+    "pestphp/pest": "^5.3.4",
+    "phpstan/phpstan": "^2.2.15",
+    "phpunit/phpunit": "^13.4.5"
   },
   "suggest": {
     "ext-intl": "Required only for unicode() rules, unless symfony/polyfill-intl-normalizer is installed."
